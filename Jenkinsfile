@@ -18,11 +18,11 @@ pipeline {
                     if (env.BRANCH_NAME == 'main') {
                         env.IMAGE_NAME = 'nodemain'
                         env.HOST_PORT  = '3000'
-                        env.LOGO_FILE  = 'logo-main.svg'
+                        env.LOGO_FILE  = 'src/logo-main.svg'
                     } else if (env.BRANCH_NAME == 'dev') {
                         env.IMAGE_NAME = 'nodedev'
                         env.HOST_PORT  = '3001'
-                        env.LOGO_FILE  = 'logo-dev.svg'
+                        env.LOGO_FILE  = 'src/logo-dev.svg'
                     } else {
                         error "Pipeline підтримує тільки гілки main/dev"
                     }
@@ -44,7 +44,7 @@ pipeline {
 
         stage('Replace Logo') {
             steps {
-                sh "cp public/images/${LOGO_FILE} public/images/logo.svg"
+                sh "cp ${LOGO_FILE} src/logo.svg"
             }
         }
 
